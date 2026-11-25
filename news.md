@@ -6,6 +6,9 @@ title: News
 
 {% include image.html url="/images/dispersion.png" caption="Credit: Dr. Sophia Arabadjis" align="right" width="280px" %}
 
+**Aug 2026**
+: My coauthored paper, "Dispersed Settlement, Diverging Paths: The Uneven Geography of Second-Generation Educational Attainment," was accepted for publication in *International Migration Review*.
+
 **Oct 2026**
 : I gave a research talk to the computational social science work group at UNC Chapel Hill.
 

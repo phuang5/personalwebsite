@@ -5,6 +5,11 @@ title: Research
 ---
 {% assign thumbnail="right" %}
 <div class="paper">
+	<p><strong>Dispersed Settlement, Diverging Paths: The Uneven Geography of Second-Generation Educational Attainment</strong> (<em>International Migration Review</em>&nbsp; 2027)</p>
+	Currently in press. Details to follow.
+</div>
+
+<div class="paper">
 	<p><strong>Joint Destiny? Mapping Political Polarization through Demographic Decomposition</strong> (<em>Demography</em>&nbsp; 2027)</p>
 	Currently in press. Details to follow.
 </div>
