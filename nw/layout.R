@@ -1,5 +1,5 @@
 # Lays out the paper-theme network on the Research page.
-# After any change to nw/adj.mat.csv, run from the repo root:  Rscript nw/layout.R
+# After any change to nw/adj.mat.csv, run this whole script in RStudio, or in a terminal:  Rscript nw/layout.R
 # Writes _data/network.csv, which _includes/network.html draws. Needs the sna and MASS packages.
 
 W <- 760; H <- 420                                    # canvas size, same as the viewBox in network.html
@@ -8,6 +8,13 @@ theme.r <- function(n) 24 + 11 * sqrt(n)              # theme radius: a base plu
 theme.col <- c("Networks" = "#8da0cb", "Migration" = "#fc8d62", "Spatial Demography" = "#66c2a5",
                "Methodology" = "#b3b3b3", "Health" = "#e78ac3", "Segregation" = "#a6d854",
                "Polarization" = "#e5c494", "Inequality" = "#ffd92f")
+
+# Paths below start at the repo root. If R was started elsewhere, go there: one folder up from this script.
+if (!file.exists("nw/adj.mat.csv")) {
+  me <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))     # run with Rscript
+  if (!length(me)) me <- rstudioapi::getSourceEditorContext()$path             # run in RStudio
+  setwd(file.path(dirname(me), ".."))
+}
 
 A <- as.matrix(read.csv("nw/adj.mat.csv", row.names = 1, check.names = FALSE, fileEncoding = "UTF-8-BOM"))
 stopifnot(A %in% 0:1, rowSums(A) > 0, colSums(A) > 0)

@@ -1,19 +1,19 @@
 "id","type","label","x","y","r","color","themes"
-"pnas-2020","paper","PNAS 2020",226.5,238.7,8,,"networks spatial-demography health methodology"
-"pnas-2022","paper","PNAS 2022",225.5,166.7,8,,"networks spatial-demography health inequality"
-"asr-2023","paper","ASR 2023",529,182.2,8,,"networks migration spatial-demography segregation polarization"
-"sn-2024","paper","SN 2024",332.9,367.1,8,,"networks methodology"
-"jms-2024","paper","JMS 2024",459,199.1,8,,"networks migration spatial-demography segregation methodology"
-"smx-2024","paper","SMX 2024",295.7,182.5,8,,"spatial-demography methodology"
-"pnas-2025","paper","PNAS 2025",229.6,317.4,8,,"networks health methodology"
-"sn-2026","paper","SN 2026",434.5,384,8,,"networks methodology"
-"imr-2026","paper","IMR 2026",374.1,51.2,8,,"migration spatial-demography inequality"
-"demography-2027","paper","Demography 2027",545.1,253.6,8,,"spatial-demography segregation polarization methodology"
-"networks","theme","Networks",315.1,274.6,53.1,"#8da0cb",
-"migration","theme","Migration",508.9,100.6,43.1,"#fc8d62",
-"spatial-demography","theme","Spatial|Demography",382,145,53.1,"#66c2a5",
-"segregation","theme","Segregation",617.4,175.3,43.1,"#a6d854",
-"polarization","theme","Polarization",646.5,272.3,39.6,"#e5c494",
-"health","theme","Health",120.5,237.4,43.1,"#e78ac3",
-"inequality","theme","Inequality",219.2,76.3,39.6,"#ffd92f",
-"methodology","theme","Methodology",434.3,289.9,53.1,"#b3b3b3",
+"pnas-2020","paper","PNAS 2020",212.7,210,8,,"networks spatial-demography health methodology"
+"pnas-2022","paper","PNAS 2022",240.4,125.5,8,,"networks spatial-demography health inequality"
+"asr-2023","paper","ASR 2023",502.2,198.5,8,,"networks migration spatial-demography segregation polarization"
+"sn-2024","paper","SN 2024",261.2,332.8,8,,"networks methodology"
+"jms-2024","paper","JMS 2024",420.9,231.4,8,,"networks migration spatial-demography methodology"
+"smx-2024","paper","SMX 2024",452.8,303.7,8,,"spatial-demography methodology"
+"pnas-2025","paper","PNAS 2025",197.2,280.3,8,,"networks health methodology"
+"sn-2026","paper","SN 2026",312.3,384,8,,"networks methodology"
+"imr-2026","paper","IMR 2026",436.6,44.7,8,,"migration spatial-demography inequality"
+"demography-2027","paper","Demography 2027",516,269.2,8,,"spatial-demography segregation polarization methodology"
+"networks","theme","Networks",307.7,193.3,53.1,"#8da0cb",
+"migration","theme","Migration",528.7,118.7,43.1,"#fc8d62",
+"spatial-demography","theme","Spatial|Demography",420,137.3,53.1,"#66c2a5",
+"segregation","theme","Segregation",630.4,208.1,39.6,"#a6d854",
+"polarization","theme","Polarization",614.2,300.3,39.6,"#e5c494",
+"health","theme","Health",130.6,186,43.1,"#e78ac3",
+"inequality","theme","Inequality",288.2,58.8,39.6,"#ffd92f",
+"methodology","theme","Methodology",358.8,302.2,53.1,"#b3b3b3",
