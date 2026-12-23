@@ -12,8 +12,9 @@ title: Research
 </div>
 
 <div class="paper" id="imr-2026">
-	<p><strong>Dispersed Settlement, Diverging Paths: The Uneven Geography of Second-Generation Educational Attainment</strong> (<em>International Migration Review</em>&nbsp; 2026)</p>
-	Currently in press. Details to follow.
+	<p><strong><a href="https://doi.org/10.1177/01979183261514441" target="_blank" rel="noopener noreferrer">Dispersed Settlement, Diverging Paths: The Uneven Geography of Second-Generation Educational Attainment</a></strong> (<em>International Migration Review</em>&nbsp; 2026)</p>
+	{% include image.html url="../images/DSDP.png" caption="" height="300px" align=thumbnail%}
+	Immigrants to the United States increasingly settle outside established gateways, in new destinations that differ widely in their contexts of reception. Using linked decennial Census and American Community Survey microdata, we examine the education attainment of children of immigrant and U.S.-born parents. Children who grow up outside established destinations complete less schooling. The second-generation advantage over children of U.S.-born parents narrows once accounting for settlement context. Place-based penalties appear larger among children from socially disadvantaged backgrounds, including those whose immigrant parents faced legal exclusion and those whose parents had less education.
 </div>
 
 <div class="paper" id="sn-2026">
@@ -71,7 +72,7 @@ small skip for forthcoming: &nbsp; forthcoming
 
 <div class="paper" id="pnas-2022">
         <p><strong><a href="https://doi.org/10.1073/pnas.2121675119" target="_blank" rel="noopener noreferrer">Geographical Patterns of Social Cohesion Drive Disparities in Early COVID Infection Hazard</a></strong> (<em>PNAS</em>&nbsp; 2022)</p>
-	{% include image.html url="../images/combMap.jpg" caption="(A) Cohesion-related hazard in San Francisco <p>(B) Simulated infection time in San Francisco</p>" height="220px" align=thumbnail %}
+	{% include image.html url="../images/combMap.jpg" caption=" Cohesion-related hazard (A) and infection time (B) in San Francisco" height="220px" align=thumbnail %}
 	The uneven spread of COVID-19 has resulted in disparate experiences for marginalized populations in urban centers. Using computational models, we examine the effects of local cohesion on COVID-19 spread in social contact networks for the city of San Francisco, finding that more early COVID-19 infections occur in areas with strong local cohesion. This spatially correlated process tends to affect Black and Hispanic communities more than their Non-Hispanic White counterparts. Local social cohesion thus acts as a potential source of hidden risk for COVID-19 infection.
 </div>
 
