@@ -1,6 +1,6 @@
 {% comment %} Paper-theme network. Drawn from _data/network.csv, which nw/layout.R writes. {% endcomment %}
 <div class="paper nw">
-<div class="scroll"><svg viewBox="0 0 760 420" role="group" aria-label="Network of papers and research themes">
+<svg viewBox="0 0 760 420" role="group" aria-label="Network of papers and research themes">
 {% assign themes = site.data.network | where: "type", "theme" %}{% assign papers = site.data.network | where: "type", "paper" %}
 {% for p in papers %}{% assign links = p.themes | split: " " %}{% for l in links %}{% assign t = themes | where: "id", l | first %}
 <line data-paper="{{ p.id }}" data-theme="{{ t.id }}" x1="{{ p.x }}" y1="{{ p.y }}" x2="{{ t.x }}" y2="{{ t.y }}" stroke="{{ t.color }}"/>{% endfor %}{% endfor %}
@@ -14,14 +14,13 @@
 <circle class="hit" r="20"/><circle class="dot" r="{{ p.r }}"/>
 <text y="30">{{ p.label }}</text>
 </a>{% endfor %}
-</svg></div>
+</svg>
 <p class="cap" aria-live="polite">Point at a node to trace its ties. Click a paper for more details.</p>
 </div>
 <style>
 /* Bold for this figure only. It has its own name because a bold "EB Garamond" would also turn the page headings bold. */
 @font-face { font-family: 'EB Garamond Bold'; src: url(https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-DPNkBI9_WamXgHlI.woff2) format('woff2'); }
-.nw .scroll { overflow-x: auto; }
-.nw svg { display: block; width: 100%; min-width: 600px; max-width: 760px; margin: 0 auto; -webkit-user-select: none; user-select: none; }
+.nw svg { display: block; width: 100%; max-width: 760px; margin: 0 auto; -webkit-user-select: none; user-select: none; }
 .nw line { stroke-width: 2.2; stroke-opacity: .13; transition: stroke-opacity .25s; }
 .nw .node { cursor: pointer; outline: none; transition: opacity .25s; }
 .nw .dot { transition: transform .2s ease-out; }
@@ -39,7 +38,7 @@
 .nw svg.grab, .nw svg.grab .node { cursor: grabbing; }
 .nw { padding-bottom: 12px; }
 .nw .cap { display: flex; align-items: flex-end; justify-content: center; height: 2em; margin: 0; font-size: 18px; line-height: 1.35; text-align: center; color: #636d73; }
-@media screen and (max-width: 700px) { .nw .cap { height: auto; } }
+@media screen and (max-width: 700px) { .nw svg { max-width: 420px; } .nw .cap { height: auto; } }
 .paper:target { box-shadow: 0 0 0 2px #b6321c; }
 </style>
 <script>
@@ -49,10 +48,7 @@
   var nodes = {}, list = [], pinned = null, held = null, dragged = false, running = false;
   svg.querySelectorAll('.node').forEach(function (g) {
     // (x, y) is the node's home; (dx, dy) how far it is from home; (tx, ty) where it is asked to rest
-    var n = { g: g, paper: g.matches('.pub'), x: +g.dataset.x, y: +g.dataset.y, dx: 0, dy: 0, tx: 0, ty: 0, near: [] };
-    // how far it may go before the node or its label would cross the frame: left, top, right, bottom
-    var r = +g.querySelector('.dot').getAttribute('r') + 4, w = 4 * g.textContent.trim().length;
-    n.box = n.paper ? [w, 16, 760 - w, 384] : [r, r, 760 - r, 420 - r];
+    var n = { g: g, paper: g.matches('.pub'), dx: 0, dy: 0, tx: 0, ty: 0, near: [] };
     nodes[g.dataset.id] = n; list.push(n);
   });
   var ties = Array.from(svg.querySelectorAll('line')).map(function (l) {
@@ -60,6 +56,32 @@
     a.near.push(b); b.near.push(a);
     return { l: l, a: a, b: b };
   });
+
+  function draw() {
+    list.forEach(function (n) { n.g.setAttribute('transform', 'translate(' + (n.x + n.dx) + ',' + (n.y + n.dy) + ')'); });
+    ties.forEach(function (t) {
+      t.l.setAttribute('x1', t.a.x + t.a.dx); t.l.setAttribute('y1', t.a.y + t.a.dy);
+      t.l.setAttribute('x2', t.b.x + t.b.dx); t.l.setAttribute('y2', t.b.y + t.b.dy);
+    });
+  }
+
+  // On a phone the figure stands upright: x and y trade places, which keeps every distance the same
+  var phone = matchMedia('(max-width: 700px)');
+  function place() {
+    var up = phone.matches, at = list.map(function (n) { return +n.g.dataset.x; });
+    var top = up ? Math.min.apply(0, at) - 58 : 0, right = up ? 420 : 760, bottom = up ? Math.max.apply(0, at) + 58 : 420;
+    svg.setAttribute('viewBox', [0, top, right, bottom - top].join(' '));
+    list.forEach(function (n) {
+      var d = n.g.dataset;
+      n.x = +(up ? d.y : d.x); n.y = +(up ? d.x : d.y);
+      // how far it may go before the node or its label would cross the frame: left, top, right, bottom
+      var r = +n.g.querySelector('.dot').getAttribute('r') + 4, w = 4 * n.g.textContent.trim().length;
+      n.box = n.paper ? [w, top + 16, right - w, bottom - 36] : [r, top + r, right - r, bottom - r];
+    });
+    draw();
+  }
+  phone.addEventListener('change', function () { place(); rest(); });
+  place();
 
   // Motion: each node eases to its resting place and tied nodes tug on each other. There is no
   // momentum, so nothing overshoots or shakes.
@@ -75,12 +97,8 @@
     list.forEach(function (n, i) {
       n.dx = Math.max(n.box[0], Math.min(n.box[2], n.x + n.dx + moves[i][0])) - n.x;
       n.dy = Math.max(n.box[1], Math.min(n.box[3], n.y + n.dy + moves[i][1])) - n.y;
-      n.g.setAttribute('transform', 'translate(' + (n.x + n.dx) + ',' + (n.y + n.dy) + ')');
     });
-    ties.forEach(function (t) {
-      t.l.setAttribute('x1', t.a.x + t.a.dx); t.l.setAttribute('y1', t.a.y + t.a.dy);
-      t.l.setAttribute('x2', t.b.x + t.b.dx); t.l.setAttribute('y2', t.b.y + t.b.dy);
-    });
+    draw();
     if (running) requestAnimationFrame(step);
   }
   function go() { if (!running && !still) { running = true; requestAnimationFrame(step); } }
