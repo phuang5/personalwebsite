@@ -15,3 +15,9 @@ Both the above are not seminal achievements in science, but they are useful. Thi
 See it in action [here](http://people.csail.mit.edu/gchauras).
 
 Feel free to send me pull requests with better responsive performance or cleaner HTML/CSS.
+
+## Research network
+
+The paper-theme network on the Research page is drawn from `nw/adj.mat.csv`. After changing that matrix, run `Rscript nw/layout.R` from the repository root to update the layout in `_data/network.csv`.
+
+The idea of mapping papers and topics together is inspired by [Carter T. Butts](http://carterbutts.com)'s website. The hub style and motion are inspired by [Yiqing Xu](https://yiqingxu.org)'s [research-map](https://github.com/xuyiqing/research-map). The colors are Set2 from [ColorBrewer](https://colorbrewer2.org) by Cynthia Brewer.
